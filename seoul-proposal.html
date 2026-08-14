@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hello from Seoul｜瑞貴へ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --paper:#FFFFFF;
+    --ink:#2B211E;
+    --ink-mid:#6E635F;
+    --mint:#ADDBD8;
+    --mint-pale:#DCEFED;
+    --mint-deep:#3E9A90;
+    --sand:#E5D3C2;
+    --salmon:#E9B7A3;
+    --rule:#E4DFDA;
+    --en:"Playfair Display",serif;
+    --jp:"Shippori Mincho",serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--jp);line-height:2;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 26px 90px;}
+
+  /* cover */
+  .cover{padding:40px 0 8px;text-align:center;}
+  .script{font-family:var(--en);font-style:italic;font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--ink);margin:0 0 6px;line-height:1;}
+  .titlewrap{position:relative;}
+  .titlewrap .mintband{position:absolute;left:-26px;right:-26px;bottom:0;height:34%;background:var(--mint);z-index:0;}
+  .seoul{margin:0;line-height:.9;position:relative;z-index:1;}
+  .seoul span{display:inline-block;font-family:var(--en);font-weight:900;font-size:clamp(62px,15vw,120px);letter-spacing:-.01em;}
+
+  .art{display:block;width:100%;max-width:440px;margin:-6px auto 0;}
+
+  .to{text-align:center;margin:22px 0 0;}
+  .to p{margin:0;font-size:15px;letter-spacing:.1em;line-height:2.2;}
+
+  .num{font-family:var(--en);font-weight:900;font-size:15px;color:var(--mint-deep);letter-spacing:.1em;margin:72px 0 2px;}
+  h2{font-size:22px;font-weight:600;letter-spacing:.11em;margin:0 0 8px;line-height:1.6;}
+  .sub{font-size:13.5px;letter-spacing:.06em;color:var(--ink-mid);margin:0 0 24px;line-height:1.95;}
+
+  .cards{display:grid;gap:12px;}
+  @media(min-width:640px){.cards.three{grid-template-columns:repeat(3,1fr);}}
+  .c{background:var(--paper);padding:20px 20px 22px;border:2px solid var(--ink);}
+  .c .when{font-family:var(--en);font-weight:700;font-size:19px;letter-spacing:.01em;margin:0;}
+  .c .yen{font-family:var(--en);font-weight:900;font-size:27px;margin:8px 0 0;letter-spacing:-.01em;}
+  .c .meta{font-size:11.5px;letter-spacing:.1em;color:var(--ink-mid);margin:2px 0 10px;}
+  .c p.txt{font-size:12.5px;letter-spacing:.04em;color:var(--ink-mid);margin:0;line-height:1.95;}
+  .c p.pers{font-size:12.5px;letter-spacing:.04em;color:var(--ink-mid);margin:12px 0 0;line-height:1.95;}
+
+  .two{display:grid;gap:0;}
+  @media(min-width:640px){.two{grid-template-columns:1fr 1fr;}}
+  .lane{border-top:4px solid var(--mint-deep);padding:16px 20px 20px 0;}
+  .lane.b{border-top-color:var(--mint-deep);}
+  @media(min-width:640px){.lane.b{padding-left:24px;}}
+  .lane h3{font-size:18px;font-weight:600;letter-spacing:.14em;margin:0 0 2px;}
+  .lane .role{font-size:11.5px;letter-spacing:.1em;color:var(--ink-mid);margin:0 0 12px;}
+  .lane p{font-size:13.5px;letter-spacing:.04em;margin:0;line-height:2;}
+  .lane p.why{font-size:12px;color:var(--ink-mid);margin:14px 0 0;line-height:1.95;padding-top:12px;border-top:1px solid var(--rule);}
+  .lane b{font-family:var(--en);font-weight:700;font-size:18px;}
+  .meet{background:var(--ink);color:#fff;text-align:center;font-size:13px;letter-spacing:.12em;padding:14px;margin-top:18px;}
+
+  .dayrow{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:flex-start;}
+  .dayrow:first-of-type{border-top:1px solid var(--rule);}
+  .dayicon{flex:0 0 52px;}
+  .dayicon svg{display:block;width:52px;height:52px;}
+  .dayrow h3{font-size:16px;font-weight:600;letter-spacing:.1em;margin:2px 0 4px;}
+  .dayrow p{font-size:13.5px;letter-spacing:.04em;color:var(--ink-mid);margin:0;line-height:2;}
+
+  .hotel{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline;flex-wrap:wrap;}
+  .hotel:first-of-type{border-top:1px solid var(--rule);}
+  .hotel .hn{flex:1 1 200px;font-size:14.5px;font-weight:500;letter-spacing:.08em;line-height:1.8;}
+  .hotel .hn small{display:block;font-size:11.5px;color:var(--ink-mid);letter-spacing:.06em;font-weight:400;}
+  .hotel .hy{font-family:var(--en);font-weight:900;font-size:20px;}
+  .hotel .hy span{font-family:var(--jp);font-size:10.5px;font-weight:400;color:var(--ink-mid);letter-spacing:.08em;}
+
+  .map{border:2px solid var(--ink);padding:18px 16px;margin-top:26px;}
+  .map svg{display:block;width:100%;height:auto;}
+  .map text{font-family:var(--jp);fill:var(--ink);}
+  .m-area{font-size:15px;font-weight:600;letter-spacing:.12em;fill:#A79C95;}
+  .m-note{font-size:12px;letter-spacing:.08em;fill:#A79C95;}
+  .chip text{font-size:12px;letter-spacing:.04em;fill:#1F4B47;}
+  .stn text{font-size:13px;letter-spacing:.08em;fill:#FFFFFF;}
+  .pin text{font-family:var(--en);font-weight:900;font-size:16px;fill:#FFFFFF;}
+  .m-label text{font-size:13.5px;font-weight:500;letter-spacing:.06em;}
+  .m-label text.m-sub{font-family:var(--en);font-weight:700;font-size:11.5px;letter-spacing:.02em;fill:#8C817B;}
+  .mapnote{font-size:11.5px;letter-spacing:.05em;color:var(--ink-mid);margin:12px 0 0;line-height:1.9;}
+  .money{background:var(--paper);border:2px solid var(--ink);padding:22px 22px 24px;}
+  .money dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0;}
+  .money dt{font-size:13px;letter-spacing:.06em;padding:9px 0;border-bottom:1px solid var(--rule);}
+  .money dd{font-family:var(--en);font-weight:700;font-size:15px;margin:0;text-align:right;padding:9px 0;border-bottom:1px solid var(--rule);}
+  .money .last dt,.money .last dd{border-bottom:0;}
+  .money p{font-size:11.5px;letter-spacing:.05em;color:var(--ink-mid);margin:12px 0 0;line-height:1.9;}
+
+  .rsub{font-size:13px;letter-spacing:.05em;color:var(--ink-mid);margin:34px 0 14px;line-height:1.95;}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border:2px solid var(--ink);padding:16px 18px;}
+  table.cmp{border-collapse:collapse;width:100%;min-width:760px;}
+  table.cmp thead th{font-size:11px;font-weight:600;letter-spacing:.07em;text-align:right;padding:0 0 10px 14px;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.5;}
+  table.cmp thead th:first-child{text-align:left;padding-left:0;}
+  table.cmp thead th:nth-last-child(2),table.cmp thead th:last-child{text-align:left;}
+  table.cmp thead th i{display:block;font-style:normal;font-weight:400;font-size:10px;color:var(--ink-mid);}
+  table.cmp th[scope=row]{font-family:var(--en);font-weight:700;font-size:13.5px;text-align:left;white-space:nowrap;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);}
+  table.cmp td{text-align:right;padding:11px 0 11px 14px;border-bottom:1px solid var(--rule);white-space:nowrap;}
+  table.cmp td b{display:block;font-family:var(--en);font-weight:700;font-size:13.5px;}
+  table.cmp td i{display:block;font-style:normal;font-family:var(--en);font-size:10px;color:var(--ink-mid);letter-spacing:.02em;}
+  table.cmp td.tmp{font-family:var(--en);font-weight:700;font-size:13px;color:var(--ink-mid);}
+  table.cmp td.tmp{padding-left:14px;}
+  table.cmp td.tmp span{display:inline-block;}
+  table.cmp td.t1,table.cmp td.t2,table.cmp td.t3,table.cmp td.t4,table.cmp td.t5{color:var(--ink);}
+  table.cmp td.t1{background:#E9B7A3;}
+  table.cmp td.t2{background:#F1DFD2;}
+  table.cmp td.t3{background:#EFEBE5;}
+  table.cmp td.t4{background:#DCEFED;}
+  table.cmp td.t5{background:#9FD2CD;}
+  table.cmp tfoot th,table.cmp tfoot td{border-top:2px solid var(--ink);border-bottom:0;padding-top:12px;}
+  table.cmp tfoot th[scope=row]{font-family:var(--jp);font-size:12px;font-weight:600;letter-spacing:.06em;}
+  table.cmp tfoot td.tmp{background:none;color:var(--ink-mid);}
+  table.cmp td.hol,table.cmp td.memo{text-align:left;font-size:11.5px;letter-spacing:.03em;color:var(--ink-mid);line-height:1.7;white-space:normal;min-width:120px;}
+  table.cmp tr.out th,table.cmp tr.out td,table.cmp tr.out td b,table.cmp tr.out td i{color:#BDB5AF;}
+  table.cmp tr.out th[scope=row]{text-decoration:line-through;}
+  .rnote{font-size:11.5px;letter-spacing:.05em;color:var(--ink-mid);margin:14px 0 0;line-height:1.9;}
+  ol.ask{list-style:none;counter-reset:q;padding:0;margin:0;}
+  ol.ask li{counter-increment:q;position:relative;padding:16px 0 16px 42px;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.05em;line-height:1.9;}
+  ol.ask li:first-child{border-top:1px solid var(--rule);}
+  ol.ask li::before{content:counter(q);position:absolute;left:0;top:16px;font-family:var(--en);font-weight:900;font-size:15px;color:var(--mint-deep);}
+  ol.ask small{display:block;font-size:12px;color:var(--ink-mid);letter-spacing:.04em;}
+
+  .closing{text-align:center;margin:64px 0 0;}
+  .closing p{font-family:var(--en);font-style:italic;font-weight:700;font-size:26px;letter-spacing:.06em;line-height:1.6;margin:0;}
+  footer{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink);font-size:11px;letter-spacing:.09em;color:var(--ink-mid);line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cover">
+    <div class="titlewrap">
+      <div class="mintband"></div>
+      <p class="script">hello from</p>
+      <p class="seoul"><span>S</span><span>E</span><span>O</span><span>U</span><span>L</span></p>
+    </div>
+
+    <svg class="art" viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="artt">
+      <title id="artt">ソウルの街並みのイラスト。塔、瓦屋根の門、花、韓服の人物。</title>
+      <g fill="none" stroke="#2B211E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+
+        <path d="M150 122 Q235 74 322 122 L313 134 Q235 92 159 134 Z" fill="#ADDBD8"/>
+        <path d="M182 134 h108 v26 h-108 Z" fill="#DCEFED"/>
+        <g fill="#2B211E" stroke="none">
+          <rect x="192" y="141" width="9" height="12" rx="1"/><rect x="210" y="141" width="9" height="12" rx="1"/>
+          <rect x="228" y="141" width="9" height="12" rx="1"/><rect x="246" y="141" width="9" height="12" rx="1"/>
+          <rect x="264" y="141" width="9" height="12" rx="1"/>
+        </g>
+        <path d="M126 172 Q235 112 346 172 L336 186 Q235 130 136 186 Z" fill="#ADDBD8"/>
+        <path d="M156 186 h158 v52 h-158 Z" fill="#DCEFED"/>
+        <path d="M196 238 v-30 q0 -14 14 -14 t14 14 v30" fill="#FFFFFF"/>
+        <path d="M256 238 v-30 q0 -14 14 -14 t14 14 v30" fill="#FFFFFF"/>
+        <path d="M148 238 h176"/>
+
+        <path d="M74 96 v54"/>
+        <path d="M62 150 h24 v30 h-24 Z" fill="#DCEFED"/>
+        <path d="M66 180 v22"/><path d="M82 180 v22"/>
+        <path d="M58 202 h32 v14 h-32 Z" fill="#E5D3C2"/>
+        <path d="M64 216 v22"/><path d="M84 216 v22"/>
+        <path d="M52 238 h44 v22 h-44 Z" fill="#DCEFED"/>
+        <path d="M74 96 v-30"/>
+        <path d="M68 120 h12"/><path d="M68 132 h12"/>
+
+        <path d="M352 224 Q352 200 380 200 T408 224 Z" fill="#E5D3C2"/>
+        <path d="M344 224 h72 v34 h-72 Z" fill="#E5D3C2"/>
+        <path d="M368 258 v-16 q0 -12 12 -12 t12 12 v16" fill="#FFFFFF"/>
+        <path d="M338 258 h84"/>
+
+        <g fill="#E9B7A3">
+          <g transform="translate(112,66)"><circle cx="0" cy="-13" r="9"/><circle cx="12" cy="-4" r="9"/><circle cx="8" cy="11" r="9"/><circle cx="-8" cy="11" r="9"/><circle cx="-12" cy="-4" r="9"/><circle cx="0" cy="0" r="4" fill="#2B211E" stroke="none"/></g>
+          <g transform="translate(340,80) scale(.82)"><circle cx="0" cy="-13" r="9"/><circle cx="12" cy="-4" r="9"/><circle cx="8" cy="11" r="9"/><circle cx="-8" cy="11" r="9"/><circle cx="-12" cy="-4" r="9"/><circle cx="0" cy="0" r="4" fill="#2B211E" stroke="none"/></g>
+          <g transform="translate(388,148) scale(.7)"><circle cx="0" cy="-13" r="9"/><circle cx="12" cy="-4" r="9"/><circle cx="8" cy="11" r="9"/><circle cx="-8" cy="11" r="9"/><circle cx="-12" cy="-4" r="9"/><circle cx="0" cy="0" r="4" fill="#2B211E" stroke="none"/></g>
+        </g>
+
+        <g transform="translate(114,196)">
+          <circle cx="0" cy="0" r="12" fill="#FFFFFF"/>
+          <path d="M-11 -4 q11 -12 22 0" fill="#2B211E" stroke="none"/>
+          <path d="M0 12 q-14 4 -18 46 h36 q-4 -42 -18 -46 Z" fill="#ADDBD8"/>
+          <path d="M-14 22 h28"/>
+        </g>
+        <g transform="translate(148,198)">
+          <circle cx="0" cy="0" r="12" fill="#FFFFFF"/>
+          <path d="M-11 -4 q11 -12 22 0" fill="#2B211E" stroke="none"/>
+          <path d="M-13 12 h26 v22 h-26 Z" fill="#ADDBD8"/>
+          <path d="M-10 34 v22"/><path d="M10 34 v22"/>
+          <path d="M-13 34 h26 v22 h-26 Z" fill="#E5D3C2"/>
+        </g>
+
+        <path d="M126 258 h188"/>
+      </g>
+    </svg>
+
+    <div class="to">
+      <p>瑞貴へ<br>ソウル行かない？</p>
+    </div>
+  </div>
+
+  <p class="num">01</p>
+  <h2>いつ行くか</h2>
+  <p class="sub">10月から12月の金〜日を全部調べたなかで、この3つが候補。航空券は成田・有給ありの最安値。</p>
+  <div class="cards three">
+    <div class="c">
+      <p class="when">10/23 — 25</p>
+      <p class="yen">¥44,674</p>
+      <p class="meta">18℃ / 8℃</p>
+      <p class="txt">10月でいちばん安くて、気候もいい。ただ紅葉にはまだ少し早い。</p>
+    </div>
+    <div class="c">
+      <p class="when">10/30 — 11/1</p>
+      <p class="yen">¥58,870</p>
+      <p class="meta">16℃ / 7℃</p>
+      <p class="txt">紅葉のいい時期で、上着1枚でちょうどいい気温。日韓とも祝日なし。1.4万円高いぶん、街がきれい。</p>
+      <p class="pers">30歳の誕生日、東京にいても暇なので韓国で過ごせたら嬉しいかも</p>
+    </div>
+    <div class="c">
+      <p class="when">12/18 — 20</p>
+      <p class="yen">¥42,800</p>
+      <p class="meta">5℃ / -5℃</p>
+      <p class="txt">年内最安。ただ最低-5℃なので、外を歩くのはかなりつらい。</p>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:16px;">10/10〜12は日韓ダブル連休で年内最悪の値段（¥83,470）だったので外しました。</p>
+
+
+  <p class="rsub">調べたのはこの13週ぶん。金曜発・日曜帰りで揃えて、羽田と成田、有給ありとなしで比べています。</p>
+  <div class="tablewrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th scope="col">日程</th>
+          <th scope="col">① 羽田<i>仕事終わり</i></th>
+          <th scope="col">② 羽田<i>有給・最安</i></th>
+          <th scope="col">③ 成田<i>有給・最安</i></th>
+          <th scope="col">気温<i>最高 / 最低</i></th>
+          <th scope="col">祝日</th>
+          <th scope="col">主な理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">10/2〜4</th><td><b>¥102,520</b><i>20:05→19:55</i></td><td><b>¥57,190</b><i>2:10→22:35</i></td><td><b>¥46,070</b><i>17:30→15:10</i></td><td class="tmp t1">23 / 13</td><td class="hol">韓 開天節10/3</td><td class="memo">韓国連休直撃</td></tr>
+        <tr class="out"><th scope="row">10/10〜12</th><td><b>¥136,790</b><i>9:00→19:50</i></td><td><b>¥82,690</b><i>2:10→22:35</i></td><td><b>¥83,470</b><i>11:45→15:35</i></td><td class="tmp t1">21 / 12</td><td class="hol">日 スポーツの日／韓 ハングルの日</td><td class="memo">日韓ダブル連休・年内最悪</td></tr>
+        <tr><th scope="row">10/16〜18</th><td><b>¥95,020</b><i>20:05→19:55</i></td><td><b>¥54,890</b><i>2:10→22:35</i></td><td><b>¥75,470</b><i>18:55→18:15</i></td><td class="tmp t2">20 / 10</td><td class="hol">なし</td><td class="memo">連休翌週の反動減・気温良好</td></tr>
+        <tr><th scope="row">10/23〜25</th><td><b>¥95,020</b><i>20:05→19:50</i></td><td><b>¥59,690</b><i>2:10→22:50</i></td><td><b>¥44,674</b><i>12:50→7:35</i></td><td class="tmp t2">18 / 8</td><td class="hol">なし</td><td class="memo">連休から2週離れる・10月の本命</td></tr>
+        <tr><th scope="row">10/30〜11/1</th><td><b>¥98,020</b><i>20:00→19:50</i></td><td><b>¥73,290</b><i>1:55→22:50</i></td><td><b>¥58,870</b><i>11:10→15:35</i></td><td class="tmp t2">16 / 7</td><td class="hol">日 文化の日11/3(火)</td><td class="memo">祝日前週の先取り需要</td></tr>
+        <tr><th scope="row">11/6〜8</th><td><b>¥95,020</b><i>20:00→19:50</i></td><td><b>¥72,020</b><i>15:55→7:45</i></td><td><b>¥52,700</b><i>8:30→12:40</i></td><td class="tmp t3">14 / 5</td><td class="hol">なし</td><td class="memo">祝日なし・紅葉需要は残る</td></tr>
+        <tr><th scope="row">11/13〜15</th><td><b>¥102,520</b><i>20:00→19:50</i></td><td><b>¥71,706</b><i>1:30→22:50</i></td><td><b>¥55,000</b><i>8:30→12:40</i></td><td class="tmp t3">12 / 3</td><td class="hol">なし</td><td class="memo">祝日なし・修能11/19の前週</td></tr>
+        <tr><th scope="row">11/21〜23</th><td><b>¥145,790</b><i>8:40→19:35</i></td><td><b>¥93,490</b><i>1:55→22:50</i></td><td><b>¥76,770</b><i>20:00→16:10</i></td><td class="tmp t4">10 / 1</td><td class="hol">日 勤労感謝の日11/23</td><td class="memo">日本3連休・月曜夜帰国が高い</td></tr>
+        <tr><th scope="row">11/27〜29</th><td><b>¥82,020</b><i>20:00→19:50</i></td><td><b>¥57,390</b><i>1:55→22:50</i></td><td><b>¥55,000</b><i>8:30→12:40</i></td><td class="tmp t4">8 / 0</td><td class="hol">なし</td><td class="memo">連休翌週＋12月閑散期入口</td></tr>
+        <tr><th scope="row">12/4〜6</th><td><b>¥82,020</b><i>20:00→19:50</i></td><td><b>¥57,190</b><i>1:55→22:50</i></td><td><b>¥44,800</b><i>8:30→12:40</i></td><td class="tmp t4">7 / -3</td><td class="hol">なし</td><td class="memo">年内の底に近い</td></tr>
+        <tr><th scope="row">12/11〜13</th><td><b>¥82,020</b><i>20:00→19:50</i></td><td><b>¥54,790</b><i>1:55→22:50</i></td><td><b>¥45,100</b><i>8:30→12:40</i></td><td class="tmp t4">6 / -4</td><td class="hol">なし</td><td class="memo">年内最安帯の可能性・気温は最低</td></tr>
+        <tr><th scope="row">12/18〜20</th><td><b>¥82,020</b><i>20:00→19:50</i></td><td><b>¥54,790</b><i>1:55→22:50</i></td><td><b>¥42,800</b><i>8:30→12:40</i></td><td class="tmp t5">5 / -5</td><td class="hol">なし</td><td class="memo">冬休み前の最終週末・12/19が境界</td></tr>
+        <tr><th scope="row">12/25〜27</th><td><b>¥85,020</b><i>20:00→19:50</i></td><td><b>¥60,990</b><i>1:55→22:50</i></td><td><b>¥54,500</b><i>8:55→13:05</i></td><td class="tmp t5">3 / -7</td><td class="hol">韓 クリスマス12/25</td><td class="memo">韓国連休＋日韓の冬休み入り</td></tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">13週の平均</th>
+          <td><b>¥98,754</b></td>
+          <td><b>¥65,394</b></td>
+          <td><b>¥56,556</b></td>
+          <td class="tmp">13 / 3</td>
+          <td class="hol"></td>
+          <td class="memo"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="rnote">気温は最高気温で色分け。サーモンが21℃以上、ミントが濃くなるほど寒くなって、いちばん濃いところは最高5℃以下です。10/10〜12だけは値段が飛び抜けているので打ち消しています。<br>10/30〜11/1は、羽田・仕事終わりの便で見るとほぼ平均どおり。成田の最安で見ると平均より2,300円ほど高くなります。安い週ではないけれど、飛び抜けて高い週でもない、という位置です。</p>
+
+  <p class="num">02</p>
+  <h2>行き方はバラバラでいい</h2>
+  <p class="sub">私は仕事を終わらせてから夜の便。瑞貴が先に入れば、金曜を1日まるごと好きに使えます。何をするかは瑞貴が決めてくれたらいい。</p>
+  <div class="two">
+    <div class="lane">
+      <h3>美月</h3>
+      <p class="role">仕事終わりに直行</p>
+      <p>羽田 <b>20:00</b> 発<br>金浦 22:30ごろ着<br>帰り 金浦 <b>19:50</b> 発</p>
+    </div>
+    <div class="lane b">
+      <h3>瑞貴</h3>
+      <p class="role">金曜まるごと使うなら</p>
+      <p>羽田 <b>1:55</b> 発<br>金曜は朝からソウル<br>帰り 金浦 <b>22:50</b> 発</p>
+      <p class="why">同じ1日の有給でも、深夜便で出れば金曜が丸ごと1日になって、日曜も私を見送ったあと数時間残る。逆にいうと木曜の夜も潰れるし、羽田に着くのは月曜の0時半すぎ。あくまで「めいっぱい使うなら」の例なので、朝発でゆっくり来るのでも全然いい。</p>
+    </div>
+  </div>
+  <p class="meet">合流は金曜 0:00、東大門の焼肉屋で</p>
+
+  <p class="num">03</p>
+  <h2>3日でやりたいこと</h2>
+  <p class="sub">ざっくりこんな流れ。細かい時間割は日程が決まってから一緒に詰めたい。</p>
+
+  <div class="dayrow">
+    <div class="dayicon">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="焼肉の網とけむり">
+        <g fill="none" stroke="#2B211E" stroke-width="3" stroke-linecap="round">
+          <path d="M12 34 h36" /><path d="M14 34 l4 16" /><path d="M46 34 l-4 16" />
+          <ellipse cx="30" cy="34" rx="19" ry="5" fill="#E5D3C2"/>
+          <path d="M22 20 q6 -6 0 -12" stroke="#ADDBD8"/><path d="M32 18 q6 -7 0 -13" stroke="#ADDBD8"/><path d="M42 21 q6 -6 0 -11" stroke="#ADDBD8"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h3>金曜｜ゆっくり街歩き → 深夜に合流</h3>
+      <p>瑞貴は朝イチで着くので、仮眠と朝ごはんからゆっくり。昼は漢南を歩いてカフェ、午後にリウム美術館。夕方はDDPの夜景を見に東大門へ。私が着いたら0:00から焼肉。翌4:30までやってる店なので、飛行機が遅れても大丈夫。</p>
+    </div>
+  </div>
+
+  <div class="dayrow">
+    <div class="dayicon">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ショッピングバッグ">
+        <g fill="none" stroke="#2B211E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 22 h32 l3 30 h-38 Z" fill="#E9B7A3"/>
+          <path d="M23 22 v-6 q0 -7 7 -7 t7 7 v6"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h3>土曜｜広蔵市場 → 聖水 → 漢南</h3>
+      <p>広蔵市場で屋台のローカルフード。午後は聖水でショッピング、薬局コスメも。夜は漢南のParcでごはん、そのあとBAR SOKOでカクテル。</p>
+    </div>
+  </div>
+
+  <div class="dayrow">
+    <div class="dayicon">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美術館の建物">
+        <g fill="none" stroke="#2B211E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 22 L30 10 L50 22 Z" fill="#ADDBD8"/>
+          <path d="M14 22 v24"/><path d="M24 22 v24"/><path d="M36 22 v24"/><path d="M46 22 v24"/>
+          <path d="M8 46 h44"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h3>日曜｜MMCA → 三清洞</h3>
+      <p>北村で朝ごはんのあと国立現代美術館。近くでカルグクスを食べて、三清洞をぶらぶらして解散。私が先に帰るので、瑞貴は益善洞あたりをもう少し歩ける。</p>
+    </div>
+  </div>
+
+  <p class="num">04</p>
+  <h2>泊まるところ</h2>
+  <p class="sub">3軒とも仁寺洞・鍾路で、半径500mくらいの範囲。金額は日付なしの参考なので、実際は要確認。</p>
+  <div class="hotel"><div class="hn">ナインツリー BY パルナス ソウル仁寺洞<small>安国駅 徒歩3分／301室・いちばんホテルらしい</small></div><div class="hy">¥15,800〜 <span>/ 1泊1室</span></div></div>
+  <div class="hotel"><div class="hn">アミドホテル ソウル<small>鐘閣駅 徒歩3〜5分／3軒でいちばん安い</small></div><div class="hy">¥11,600〜 <span>/ 1泊1室</span></div></div>
+  <div class="hotel"><div class="hn">N285 Hotel Insadong<small>鍾路3街駅 徒歩3分／2022年築・1階コンビニ直結</small></div><div class="hy">要確認 <span>/ 参考料金なし</span></div></div>
+
+
+  <div class="map">
+    <svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mapt">
+      <title id="mapt">安国・仁寺洞エリアのホテル3軒と最寄り駅の位置関係を示した簡易地図</title>
+
+      <g stroke="#EDE8E2" stroke-width="9" fill="none" stroke-linecap="round">
+        <path d="M20 108 H580"/>
+        <path d="M20 346 H580"/>
+        <path d="M295 40 V400"/>
+        <path d="M110 40 V400"/>
+        <path d="M470 108 V400"/>
+      </g>
+      <g stroke="#F3EFE9" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M110 200 H470"/>
+        <path d="M200 108 L160 346"/>
+      </g>
+
+      <text class="m-area" x="352" y="72">北村・三清洞</text>
+      <text class="m-area" x="238" y="222">仁寺洞</text>
+      <text class="m-area" x="470" y="392">乙支路</text>
+      <text class="m-note" x="580" y="330" text-anchor="end">→ 広蔵市場</text>
+      <text class="m-note" x="26" y="72">昌徳宮・景福宮</text>
+
+      <g stroke="#3E9A90" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round" fill="none">
+        <path d="M198 112 L112 166"/>
+        <path d="M92 336 L136 268"/>
+        <path d="M470 336 L306 274"/>
+      </g>
+
+      <g class="chip">
+        <rect x="128" y="126" width="62" height="24" rx="12" fill="#ADDBD8"/>
+        <text x="159" y="142" text-anchor="middle">徒歩3分</text>
+        <rect x="82" y="288" width="62" height="24" rx="12" fill="#ADDBD8"/>
+        <text x="113" y="304" text-anchor="middle">徒歩4分</text>
+        <rect x="356" y="290" width="62" height="24" rx="12" fill="#ADDBD8"/>
+        <text x="387" y="306" text-anchor="middle">徒歩3分</text>
+      </g>
+
+      <g class="stn">
+        <rect x="152" y="88" width="106" height="30" rx="15" fill="#2B211E"/>
+        <text x="205" y="108" text-anchor="middle">安国駅 3号線</text>
+        <rect x="30" y="332" width="106" height="30" rx="15" fill="#2B211E"/>
+        <text x="83" y="352" text-anchor="middle">鐘閣駅 1号線</text>
+        <rect x="418" y="332" width="120" height="30" rx="15" fill="#2B211E"/>
+        <text x="478" y="352" text-anchor="middle">鍾路3街駅 3号線</text>
+      </g>
+
+      <g class="pin">
+        <circle cx="99" cy="176" r="17" fill="#3E9A90"/><text x="99" y="182" text-anchor="middle">1</text>
+        <circle cx="141" cy="256" r="17" fill="#3E9A90"/><text x="141" y="262" text-anchor="middle">2</text>
+        <circle cx="295" cy="264" r="17" fill="#3E9A90"/><text x="295" y="270" text-anchor="middle">3</text>
+      </g>
+
+      <g class="m-label">
+        <text x="26" y="212">1　ナインツリー BY パルナス ソウル仁寺洞</text>
+        <text class="m-sub" x="26" y="230">49 Insadong-gil, Jongno-gu</text>
+        <text x="26" y="296">2　アミドホテル ソウル</text>
+        <text class="m-sub" x="26" y="314">38 Insadong 5-gil, Jongno-gu</text>
+        <text x="322" y="262">3　N285 Hotel Insadong</text>
+        <text class="m-sub" x="322" y="280">423 Samil-daero, Jongno-gu</text>
+      </g>
+    </svg>
+  </div>
+  <p class="mapnote">徒歩時間は各ホテルの案内にある目安。信号待ちは含みません。3軒とも仁寺洞キルを挟んで歩ける距離なので、どこにしても動きやすさはほぼ同じです。</p>
+
+  <p class="num">05</p>
+  <h2>お金のめやす</h2>
+  <div class="money">
+    <dl>
+      <dt>航空券｜美月（羽田 20:00発）</dt><dd>¥98,020</dd>
+      <dt>航空券｜瑞貴（羽田 1:55発）</dt><dd>¥73,290</dd>
+      <dt>ホテル 2泊・1室</dt><dd>¥23,200〜31,600</dd>
+      <dt>　└ 2人で折半すると</dt><dd>¥11,600〜15,800</dd>
+      <dt>食事 3日ぶん・1人</dt><dd>¥20,000〜30,000</dd>
+      <dt class="last">交通費 空港往復＋市内・1人</dt><dd class="last">¥8,000〜12,000</dd>
+    </dl>
+    <p>ぜんぶ足すと、美月が14万円くらい、瑞貴が12万円くらい。ここに買い物代が乗ります。<br>食事と交通費は1ウォン＝0.113円（8/14時点）で見たざっくりの数字です。土曜のディナーとバーで1万円前後、空港とのタクシー往復で5〜7千円、あとは地下鉄と市内タクシー、という内訳。深夜のタクシーは割増になります。</p>
+  </div>
+
+  <div class="closing">
+    <p>let's go !</p>
+  </div>
+
+  <footer>営業時間・料金は2026年8月時点で調べたもの。予約前にもう一度確認します。<br>細かい時間割は別のしおりにまとめてあるので、日程が決まったら送るね。</footer>
+
+</div>
+</body>
+</html>

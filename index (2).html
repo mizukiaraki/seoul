@@ -75,6 +75,7 @@
   .hotel{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline;flex-wrap:wrap;}
   .hotel:first-of-type{border-top:1px solid var(--rule);}
   .hotel .hn{flex:1 1 200px;font-size:14.5px;font-weight:500;letter-spacing:.08em;line-height:1.8;}
+  .hotel .hn a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mint-deep);padding-bottom:1px;}
   .hotel .hn small{display:block;font-size:11.5px;color:var(--ink-mid);letter-spacing:.06em;font-weight:400;}
   .hotel .hy{font-family:var(--en);font-weight:900;font-size:20px;}
   .hotel .hy span{font-family:var(--jp);font-size:10.5px;font-weight:400;color:var(--ink-mid);letter-spacing:.08em;}
@@ -94,7 +95,10 @@
   .money dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0;}
   .money dt{font-size:13px;letter-spacing:.06em;padding:9px 0;border-bottom:1px solid var(--rule);}
   .money dd{font-family:var(--en);font-weight:700;font-size:15px;margin:0;text-align:right;padding:9px 0;border-bottom:1px solid var(--rule);}
-  .money .last dt,.money .last dd{border-bottom:0;}
+  .money .last{border-bottom:0;}
+  .money dt.tot,.money dd.tot{border-top:2px solid var(--ink);border-bottom:0;padding-top:12px;font-weight:600;}
+  .money dd.tot{font-size:17px;font-weight:900;}
+  .money dt.tot.last,.money dd.tot.last{border-top:0;padding-top:2px;}
   .money p{font-size:11.5px;letter-spacing:.05em;color:var(--ink-mid);margin:12px 0 0;line-height:1.9;}
 
   .rsub{font-size:13px;letter-spacing:.05em;color:var(--ink-mid);margin:34px 0 14px;line-height:1.95;}
@@ -348,9 +352,9 @@
   <p class="num">04</p>
   <h2>泊まるところ</h2>
   <p class="sub">3軒とも仁寺洞・鍾路で、半径500mくらいの範囲。金額は日付なしの参考なので、実際は要確認。</p>
-  <div class="hotel"><div class="hn">ナインツリー BY パルナス ソウル仁寺洞<small>安国駅 徒歩3分／301室・いちばんホテルらしい</small></div><div class="hy">¥15,800〜 <span>/ 1泊1室</span></div></div>
-  <div class="hotel"><div class="hn">アミドホテル ソウル<small>鐘閣駅 徒歩3〜5分／3軒でいちばん安い</small></div><div class="hy">¥11,600〜 <span>/ 1泊1室</span></div></div>
-  <div class="hotel"><div class="hn">N285 Hotel Insadong<small>鍾路3街駅 徒歩3分／2022年築・1階コンビニ直結</small></div><div class="hy">要確認 <span>/ 参考料金なし</span></div></div>
+  <div class="hotel"><div class="hn"><a href="https://www.ninetreehotels.com/main/pages/">ナインツリー BY パルナス ソウル仁寺洞</a><small>安国駅 徒歩3分／301室・いちばんホテルらしい</small></div><div class="hy">¥15,800〜 <span>/ 1泊1室</span></div></div>
+  <div class="hotel"><div class="hn"><a href="http://amidhotel.com/">アミドホテル ソウル</a><small>鐘閣駅 徒歩3〜5分／3軒でいちばん安い</small></div><div class="hy">¥11,600〜 <span>/ 1泊1室</span></div></div>
+  <div class="hotel"><div class="hn"><a href="https://hotelinsadong.com/">N285 Hotel Insadong</a><small>鍾路3街駅 徒歩3分／2022年築・1階コンビニ直結</small></div><div class="hy">要確認 <span>/ 参考料金なし</span></div></div>
 
 
   <div class="map">
@@ -426,9 +430,11 @@
       <dt>ホテル 2泊・1室</dt><dd>¥23,200〜31,600</dd>
       <dt>　└ 2人で折半すると</dt><dd>¥11,600〜15,800</dd>
       <dt>食事 3日ぶん・1人</dt><dd>¥20,000〜30,000</dd>
-      <dt class="last">交通費 空港往復＋市内・1人</dt><dd class="last">¥8,000〜12,000</dd>
+      <dt>交通費 空港往復＋市内・1人</dt><dd>¥8,000〜12,000</dd>
+      <dt class="tot">合計｜美月</dt><dd class="tot">¥137,600〜155,800</dd>
+      <dt class="tot last">合計｜瑞貴</dt><dd class="tot last">¥112,900〜131,100</dd>
     </dl>
-    <p>ぜんぶ足すと、美月が14万円くらい、瑞貴が12万円くらい。ここに買い物代が乗ります。<br>食事と交通費は1ウォン＝0.113円（8/14時点）で見たざっくりの数字です。土曜のディナーとバーで1万円前後、空港とのタクシー往復で5〜7千円、あとは地下鉄と市内タクシー、という内訳。深夜のタクシーは割増になります。</p>
+    <p>合計に買い物代は入っていません。差は航空券のぶんで、私が仕事終わりの便を選んでいるからです。<br>食事と交通費は1ウォン＝0.113円（8/14時点）で見たざっくりの数字。土曜のディナーとバーで1万円前後、空港とのタクシー往復で5〜7千円、あとは地下鉄と市内タクシー、という内訳。深夜のタクシーは割増になります。</p>
   </div>
 
   <div class="closing">
